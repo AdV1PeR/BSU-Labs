@@ -1,0 +1,16 @@
+# Скомпилированные программы лабораторных
+lab2/process_demo
+lab2/search_bytes
+lab3/downloader
+lab4/memory_cli
+lab4/test_memory
+lab4/benchmark
+lab5/fs_cli
+lab5/test_filesystem
+lab5/benchmark
+
+# Артефакты запуска
+*.dump
+download.log
+downloads/
+__pycache__/
