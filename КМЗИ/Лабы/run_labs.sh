@@ -18,6 +18,8 @@ run_lab() {
     printf '\n========== Лабораторная работа %s ==========\n' "$number"
     if [[ "$number" == "1" && "${2-}" == "demo" ]]; then
         printf '1\n1\nHello, world!\n3\n1\n5\n' | "$BIN_DIR/lab1"
+    elif [[ "$number" == "7" && "${2-}" == "demo" ]]; then
+        "$BIN_DIR/lab7" demo --out "$BIN_DIR/demo"
     else
         "$BIN_DIR/lab$number"
     fi
