@@ -4,6 +4,23 @@
 #include <stdlib.h>
 #include <string.h>
 
+/* Печать длинного числа в шестнадцатеричном виде. */
+static void print_big(const char *label, const BigInt *value)
+{
+    char *hex;
+    if (value == NULL) {
+        printf("%s<none>\n", label);
+        return;
+    }
+    hex = bigint_to_hex(value);
+    if (hex == NULL) {
+        printf("%s<format error>\n", label);
+        return;
+    }
+    printf("%s%s\n", label, hex);
+    free(hex);
+}
+
 int main(void)
 {
     RSA_PublicKey *pub = NULL;
@@ -48,6 +65,18 @@ int main(void)
         fprintf(stderr, "RSA key-pair consistency check failed\n");
         goto cleanup;
     }
+
+    printf("Параметры ключа (учебный размер 12 бит):\n");
+    print_big("  p = ", priv->p);
+    print_big("  q = ", priv->q);
+    print_big("  n = ", pub->n);
+    print_big("  e = ", pub->e);
+    print_big("  d = ", priv->d);
+    printf("\nШифрование сообщения \"%.*s\":\n", (int)message_len, msg);
+    print_big("  m = ", m);
+    print_big("  c = ", c);
+    print_big("  m' = ", d);
+
     m_hex = bigint_to_hex(m);
     c_hex = bigint_to_hex(c);
     d_hex = bigint_to_hex(d);
@@ -55,10 +84,7 @@ int main(void)
         fprintf(stderr, "hex formatting failed\n");
         goto cleanup;
     }
-    printf("m = %s\n", m_hex);
-    printf("c = %s\n", c_hex);
-    printf("d = %s\n", d_hex);
-    printf("recovered text: %.*s\n", (int)decoded_len, decoded);
+    printf("\nrecovered text: %.*s\n", (int)decoded_len, decoded);
     puts("round-trip valid = yes");
     rc = 0;
 

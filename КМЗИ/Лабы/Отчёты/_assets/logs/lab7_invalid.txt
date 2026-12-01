@@ -1,0 +1,18 @@
+user@bgu:~/КМЗИ/Лабы$ printf 'tampered' > /tmp/lab7_demo/other.txt
+
+user@bgu:~/КМЗИ/Лабы$ ./bin/lab7 sign --file /tmp/lab7_demo/other.txt --out /tmp/lab7_demo >/dev/null
+
+user@bgu:~/КМЗИ/Лабы$ printf 'Xampered' > /tmp/lab7_demo/other.txt
+
+user@bgu:~/КМЗИ/Лабы$ ./bin/lab7 verify --file /tmp/lab7_demo/other.txt --out /tmp/lab7_demo
+
+Сообщение:      "Xampered"
+Хеш сообщения:  D3F0FA38D15E5D83FE78EA9A528B60BAE88BC34E225EEDEE7FBA89E18E9FC916
+Открытый ключ:
+  X = 65A7B0F468345DB72A0818C06C2D01BD546A3F5979F4BEEF3B4DAE8AC8258077
+  Y = 18745F99B61205CBEF26DDA49582BBF7B1B4A16CE9FAC152F29A22C7D90399F1
+Подпись:
+  r = 45560115B17F8014E5B01AF7660AB03142337743B97859DBDEFFCD314C8BEF18
+  s = 27D49B3D654BE0F0E1CFD473628033D093960B755DC771B791DE898DDF093361
+Проверка:       Signature invalid
+user@bgu:~/КМЗИ/Лабы$ exit

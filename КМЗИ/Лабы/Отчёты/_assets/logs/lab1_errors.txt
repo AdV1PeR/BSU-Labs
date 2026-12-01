@@ -1,0 +1,57 @@
+user@bgu:~/КМЗИ/Лабы$ ./bin/lab1
+
+
+Classical substitution ciphers
+1. Caesar encrypt
+2. Caesar decrypt
+3. Vigenere encrypt
+4. Vigenere decrypt
+5. Exit
+Select option: 9
+Error: option must be from 1 to 5.
+
+Classical substitution ciphers
+1. Caesar encrypt
+2. Caesar decrypt
+3. Vigenere encrypt
+4. Vigenere decrypt
+5. Exit
+Select option: abc
+Error: enter an integer from 1 to 5.
+
+Classical substitution ciphers
+1. Caesar encrypt
+2. Caesar decrypt
+3. Vigenere encrypt
+4. Vigenere decrypt
+5. Exit
+Select option: 1
+Input source:
+1. Console (one line)
+2. UTF-8 text file
+Select source: 5
+Error: input source must be 1 or 2.
+
+Classical substitution ciphers
+1. Caesar encrypt
+2. Caesar decrypt
+3. Vigenere encrypt
+4. Vigenere decrypt
+5. Exit
+Select option: 1
+Input source:
+1. Console (one line)
+2. UTF-8 text file
+Select source: 1
+Text: Test
+Shift: not-a-number
+Error: shift must be a valid integer.
+
+Classical substitution ciphers
+1. Caesar encrypt
+2. Caesar decrypt
+3. Vigenere encrypt
+4. Vigenere decrypt
+5. Exit
+Select option: 5
+user@bgu:~/КМЗИ/Лабы$ exit

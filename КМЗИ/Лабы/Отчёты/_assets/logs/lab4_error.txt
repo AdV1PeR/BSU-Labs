@@ -1,0 +1,4 @@
+user@bgu:~/КМЗИ/Лабы$ ./bin/lab4 -M /tmp/kmzi/no_such_file.txt
+
+Не удалось открыть файл: No such file or directory
+user@bgu:~/КМЗИ/Лабы$ exit

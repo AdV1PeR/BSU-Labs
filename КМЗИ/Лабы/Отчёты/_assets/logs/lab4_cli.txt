@@ -1,0 +1,7 @@
+user@bgu:~/КМЗИ/Лабы$ ./bin/lab4 -m 'abc' -o /tmp/kmzi/lab4_out.txt
+
+user@bgu:~/КМЗИ/Лабы$ cat /tmp/kmzi/lab4_out.txt
+
+SHA-256 (3 байт)
+Результат: ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+user@bgu:~/КМЗИ/Лабы$ exit

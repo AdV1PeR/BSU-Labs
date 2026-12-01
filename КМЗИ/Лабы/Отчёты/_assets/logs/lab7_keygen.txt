@@ -1,0 +1,9 @@
+user@bgu:~/КМЗИ/Лабы$ ./bin/lab7 keygen --out /tmp/lab7_demo
+
+Ключевая пара сгенерирована (bign-curve128v1)
+Закрытый ключ d = 54CC21A0B23EF979B4C8252C58CC3AA19D4F27061D4E89574D2BED96F5A8C2C2
+Открытый ключ:
+  X = 65A7B0F468345DB72A0818C06C2D01BD546A3F5979F4BEEF3B4DAE8AC8258077
+  Y = 18745F99B61205CBEF26DDA49582BBF7B1B4A16CE9FAC152F29A22C7D90399F1
+Файлы: /tmp/lab7_demo/private.key, /tmp/lab7_demo/public.key
+user@bgu:~/КМЗИ/Лабы$ exit

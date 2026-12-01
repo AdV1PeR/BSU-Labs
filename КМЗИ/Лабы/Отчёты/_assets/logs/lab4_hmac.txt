@@ -1,0 +1,6 @@
+user@bgu:~/КМЗИ/Лабы$ ./bin/lab4 -H -M /tmp/kmzi/lab4_msg.txt -K /tmp/kmzi/lab4_key.txt
+
+HMAC-SHA256 (50 байт)
+Результат: 1c4f5691f9429ec28801d4b0eb6048bd9cd3c9926c44a32906d0c3f36bd190ff
+Проверка ключа: ключ принят
+user@bgu:~/КМЗИ/Лабы$ exit

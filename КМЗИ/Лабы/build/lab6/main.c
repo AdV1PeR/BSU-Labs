@@ -63,8 +63,28 @@ int main(void)
         rc = 1;
         goto cleanup;
     }
-    if (print_bigint("Alice secret: ", alice_secret) != 0 ||
-        print_bigint("Bob secret: ", bob_secret) != 0) {
+
+    puts("Параметры протокола (учебный размер 5 бит):");
+    if (print_bigint("  p = ", params->p) != 0 ||
+        print_bigint("  g = ", params->g) != 0) {
+        rc = 1;
+        goto cleanup;
+    }
+    puts("\nЗакрытые ключи сторон:");
+    if (print_bigint("  a (Алиса) = ", alice->x) != 0 ||
+        print_bigint("  b (Боб)   = ", bob->x) != 0) {
+        rc = 1;
+        goto cleanup;
+    }
+    puts("\nОткрытые ключи сторон:");
+    if (print_bigint("  A = g^a mod p = ", alice_pub->Y) != 0 ||
+        print_bigint("  B = g^b mod p = ", bob_pub->Y) != 0) {
+        rc = 1;
+        goto cleanup;
+    }
+    puts("\nОбщий секрет:");
+    if (print_bigint("  K (Алиса) = ", alice_secret) != 0 ||
+        print_bigint("  K (Боб)   = ", bob_secret) != 0) {
         rc = 1;
         goto cleanup;
     }

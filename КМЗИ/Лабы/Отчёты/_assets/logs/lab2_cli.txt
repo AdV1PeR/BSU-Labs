@@ -1,0 +1,11 @@
+user@bgu:~/КМЗИ/Лабы$ mkdir -p /tmp/kmzi
+
+user@bgu:~/КМЗИ/Лабы$ B=12345678901234567890; E=12345; M=1000000007
+
+user@bgu:~/КМЗИ/Лабы$ ./bin/lab2 $B $E $M --out /tmp/kmzi/lab2_out.txt
+
+user@bgu:~/КМЗИ/Лабы$ cat /tmp/kmzi/lab2_out.txt
+
+mod_exp      = 18f0c0f3
+Монтгомери   = 18f0c0f3
+user@bgu:~/КМЗИ/Лабы$ exit

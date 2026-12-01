@@ -1,0 +1,13 @@
+user@bgu:~/КМЗИ/Лабы$ ./bin/lab3 -m 'BELT test' -o /tmp/kmzi/o.txt
+
+user@bgu:~/КМЗИ/Лабы$ cat /tmp/kmzi/o.txt
+
+Сообщение (9 байт): BELT test
+Ключ: 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+IV:   00000000000000000000000000000000
+ECB:  e61b50f958a3971e416ef20bce30a28f
+CBC:  e61b50f958a3971e416ef20bce30a28f
+MAC:  0d747017d9e8039b
+Проверка ECB: расшифрование совпало
+Проверка CBC: расшифрование совпало
+user@bgu:~/КМЗИ/Лабы$ exit

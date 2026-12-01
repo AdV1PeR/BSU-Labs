@@ -1,0 +1,49 @@
+user@bgu:~/КМЗИ/Лабы$ ./bin/lab1
+
+
+Classical substitution ciphers
+1. Caesar encrypt
+2. Caesar decrypt
+3. Vigenere encrypt
+4. Vigenere decrypt
+5. Exit
+Select option: 1
+Input source:
+1. Console (one line)
+2. UTF-8 text file
+Select source: 1
+Text: Hello, world!
+Shift: 3
+Output destination:
+1. Console
+2. UTF-8 text file
+Select destination: 1
+Result: Khoor, zruog!
+
+Classical substitution ciphers
+1. Caesar encrypt
+2. Caesar decrypt
+3. Vigenere encrypt
+4. Vigenere decrypt
+5. Exit
+Select option: 2
+Input source:
+1. Console (one line)
+2. UTF-8 text file
+Select source: 1
+Text: Khoor, zruog!
+Shift: 3
+Output destination:
+1. Console
+2. UTF-8 text file
+Select destination: 1
+Result: Hello, world!
+
+Classical substitution ciphers
+1. Caesar encrypt
+2. Caesar decrypt
+3. Vigenere encrypt
+4. Vigenere decrypt
+5. Exit
+Select option: 5
+user@bgu:~/КМЗИ/Лабы$ exit

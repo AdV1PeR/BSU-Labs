@@ -1,0 +1,12 @@
+user@bgu:~/КМЗИ/Лабы$ ./bin/lab3 -M /tmp/kmzi/m.txt -K /tmp/kmzi/k.txt -V /tmp/kmzi/v.txt
+
+Сообщение (14 байт): Файл BELT
+
+Ключ: 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+IV:   102030405060708090a0b0c0d0e0f000
+ECB:  a74d49ad9dcd2ec6e80942946f6b56e7
+CBC:  12c53711e5fc345ce18578f7992d7939
+MAC:  9c1a647df910d8b2
+Проверка ECB: расшифрование совпало
+Проверка CBC: расшифрование совпало
+user@bgu:~/КМЗИ/Лабы$ exit

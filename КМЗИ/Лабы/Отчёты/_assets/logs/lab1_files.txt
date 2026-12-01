@@ -1,0 +1,38 @@
+user@bgu:~/КМЗИ/Лабы$ mkdir -p /tmp/kmzi
+
+user@bgu:~/КМЗИ/Лабы$ printf 'Файл для проверки\n' > /tmp/kmzi/in.txt
+
+user@bgu:~/КМЗИ/Лабы$ ./bin/lab1
+
+
+Classical substitution ciphers
+1. Caesar encrypt
+2. Caesar decrypt
+3. Vigenere encrypt
+4. Vigenere decrypt
+5. Exit
+Select option: 3
+Input source:
+1. Console (one line)
+2. UTF-8 text file
+Select source: 2
+Input file path: /tmp/kmzi/in.txt
+Key (Latin or Russian letters): KEY
+Output destination:
+1. Console
+2. UTF-8 text file
+Select destination: 2
+Output file path: /tmp/kmzi/out.txt
+Result written to file.
+
+Classical substitution ciphers
+1. Caesar encrypt
+2. Caesar decrypt
+3. Vigenere encrypt
+4. Vigenere decrypt
+5. Exit
+Select option: 5
+user@bgu:~/КМЗИ/Лабы$ echo -n 'содержимое out.txt: '; cat /tmp/kmzi/out.txt
+
+содержимое out.txt: Юдбх зги узшёьъоа
+user@bgu:~/КМЗИ/Лабы$ exit

@@ -1,5 +1,7 @@
 CC = clang
-CFLAGS = -std=c11 -Wall -Wextra -Werror
+CXX = clang++
+CFLAGS = -std=c11 -O2 -Wall -Wextra -Werror
+CXXFLAGS = -std=c++17 -O2 -Wall -Wextra -Werror
 ROOT := $(shell pwd)
 OUTDIR := $(ROOT)/bin
 
@@ -32,19 +34,22 @@ test-lab4: | $(OUTDIR)
 	"$(OUTDIR)/test_lab4"
 
 lab3: | $(OUTDIR)
-	$(CC) $(CFLAGS) -I"$(ROOT)/лаб3" -I"$(ROOT)/лаб4" "$(ROOT)/лаб3/main.c" "$(ROOT)/лаб3/belt.c" "$(ROOT)/лаб4/sha256.c" -o "$(OUTDIR)/lab3"
+	$(CC) $(CFLAGS) -I"$(ROOT)/лаб3" "$(ROOT)/лаб3/main.c" "$(ROOT)/лаб3/belt.c" -o "$(OUTDIR)/lab3"
 
 lab4: | $(OUTDIR)
 	$(CC) $(CFLAGS) -I"$(ROOT)/лаб4" "$(ROOT)/лаб4/main.c" "$(ROOT)/лаб4/sha256.c" -o "$(OUTDIR)/lab4"
 
 lab5: | $(OUTDIR)
-	$(CC) $(CFLAGS) -I"$(ROOT)/build/compat" "$(ROOT)/build/lab5/main.c" "$(ROOT)/build/lab5/rsa.c" "$(ROOT)/build/lab2/bigmath.c" -o "$(OUTDIR)/lab5"
+	$(CC) $(CFLAGS) -I"$(ROOT)/лаб5" -I"$(ROOT)/лаб2" "$(ROOT)/лаб5/main.c" "$(ROOT)/лаб5/rsa.c" "$(ROOT)/лаб2/bigmath.c" -o "$(OUTDIR)/lab5"
 
 lab6: | $(OUTDIR)
-	$(CC) $(CFLAGS) -I"$(ROOT)/build/compat" "$(ROOT)/build/lab6/main.c" "$(ROOT)/build/lab6/dh.c" "$(ROOT)/build/lab2/bigmath.c" -o "$(OUTDIR)/lab6"
+	$(CC) $(CFLAGS) -I"$(ROOT)/лаб6" -I"$(ROOT)/лаб3" -I"$(ROOT)/лаб4" -I"$(ROOT)/лаб2" "$(ROOT)/лаб6/main.c" "$(ROOT)/лаб6/dh.c" "$(ROOT)/лаб3/belt.c" "$(ROOT)/лаб4/sha256.c" "$(ROOT)/лаб2/bigmath.c" -o "$(OUTDIR)/lab6"
 
 lab7: | $(OUTDIR)
-	$(CC) $(CFLAGS) -I"$(ROOT)/build/compat" "$(ROOT)/build/lab7/main.c" "$(ROOT)/build/lab7/bign.c" "$(ROOT)/build/lab2/bigmath.c" -o "$(OUTDIR)/lab7"
+	@mkdir -p "$(ROOT)/build/lab7obj"
+	$(CC) $(CFLAGS) -I"$(ROOT)/лаб3" -c "$(ROOT)/лаб3/belt.c" -o "$(ROOT)/build/lab7obj/belt.o"
+	$(CC) $(CFLAGS) -I"$(ROOT)/лаб7" -I"$(ROOT)/лаб3" -c "$(ROOT)/лаб7/belt_hash.c" -o "$(ROOT)/build/lab7obj/belt_hash.o"
+	$(CXX) $(CXXFLAGS) -I"$(ROOT)/лаб7" -I"$(ROOT)/лаб3" "$(ROOT)/лаб7/main.cpp" "$(ROOT)/лаб7/bign.cpp" "$(ROOT)/build/lab7obj/belt.o" "$(ROOT)/build/lab7obj/belt_hash.o" -o "$(OUTDIR)/lab7"
 
 test-lab5: lab5
 	"$(OUTDIR)/lab5"

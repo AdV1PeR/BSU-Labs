@@ -1,0 +1,14 @@
+user@bgu:~/КМЗИ/Лабы$ ./bin/lab5 -m 'secret' -b 256 -o /tmp/kmzi/lab5_out.txt
+
+Генерация ключей RSA, размер модуля 256 бит...
+user@bgu:~/КМЗИ/Лабы$ head -8 /tmp/kmzi/lab5_out.txt
+
+Параметры ключа:
+  размер модуля : 256 бит
+  p             : b1ec5115990c2cad6dfefe1ceff602c7
+  q             : e77a7a7607c195f1c02a80ccbdbcfcb9
+  n = p*q       : a0e15ce5c85a98996a7f2716fb3ba2363652a9fc998f524c67e6ae6a88a7e5cf
+  e             : 10001
+  d             : 2139291412e212ad6bfec235cec02be92d96d023085c00adc744b870a5c6f961
+
+user@bgu:~/КМЗИ/Лабы$ exit

@@ -4,6 +4,28 @@
 #include <stdlib.h>
 #include <string.h>
 
+static void print_big(const char *label, const BigInt *value)
+{
+    char *hex;
+    size_t i;
+    if (value == NULL || value->digits == NULL) {
+        printf("%s<none>\n", label);
+        return;
+    }
+    hex = bigint_to_hex(value);
+    if (hex == NULL) {
+        printf("%s<format error>\n", label);
+        return;
+    }
+    /* Ровное шестнадцатеричное представление: минимум 8 цифр. */
+    printf("%s", label);
+    for (i = strlen(hex); i < 8u; ++i) {
+        putchar('0');
+    }
+    printf("%s\n", hex);
+    free(hex);
+}
+
 int main(void)
 {
     CurveParams curve = {0};
@@ -26,16 +48,34 @@ int main(void)
         fprintf(stderr, "curve initialization failed\n");
         goto cleanup;
     }
+
+    puts("Параметры учебной эллиптической кривой y^2 = x^3 + ax + b (mod p):");
+    print_big("  p = ", &curve.p);
+    print_big("  a = ", &curve.a);
+    print_big("  b = ", &curve.b);
+    print_big("  q = ", &curve.q);
+    print_big("  Gx = ", &curve.G.x);
+    print_big("  Gy = ", &curve.G.y);
+
     rc = bign_generate_keypair(&curve, &sk, &pk);
     if (rc != BIGN_SUCCESS) {
         fprintf(stderr, "keygen failed\n");
         goto cleanup;
     }
+    puts("\nКлючевая пара:");
+    print_big("  закрытый ключ d = ", &sk.x);
+    print_big("  открытый ключ Yx = ", &pk.Y.x);
+    print_big("  открытый ключ Yy = ", &pk.Y.y);
+
     rc = bign_sign(&curve, &sk, message, strlen((const char *)message), &sig);
     if (rc != BIGN_SUCCESS) {
         fprintf(stderr, "sign failed\n");
         goto cleanup;
     }
+    printf("\nПодписанное сообщение: \"%s\"\n", (const char *)message);
+    print_big("  r = ", &sig.r);
+    print_big("  s = ", &sig.s);
+
     if (bign_pubkey_to_bytes(&pk, public_bytes, sizeof(public_bytes)) !=
             sizeof(public_bytes) ||
         bign_signature_to_bytes(&sig, signature_bytes,
@@ -65,10 +105,10 @@ int main(void)
         fprintf(stderr, "signature formatting failed\n");
         goto cleanup;
     }
-    puts("signature valid = yes");
-    puts("serialized signature round-trip = yes");
-    puts("tampered message rejected = yes");
-    printf("r=%s s=%s\n", r_hex, s_hex);
+    puts("\nПроверки:");
+    puts("  исходное сообщение      : подпись верна");
+    puts("  изменённое сообщение    : подпись отвергнута");
+    puts("  сериализация подписи    : восстанавливается без потерь");
     rc = 0;
 
 cleanup:
